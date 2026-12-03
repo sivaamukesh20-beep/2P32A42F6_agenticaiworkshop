@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 1 – Resume Builder &amp; ATS Analyzer | PlaceMate AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <div class="module-hero">
+          <div>
+            <div class="module-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+              <span>/</span>
+              <span>Day 1</span>
+            </div>
+            <h1>Day 1 – Build Your Professional Resume</h1>
+            <p class="text-sm text-muted mt-1">Learn resume essentials, craft an ATS-friendly resume with live preview, and test rule-based ATS scoring.</p>
+          </div>
+          <div class="module-hero-meta">
+            <span class="badge badge-neutral" id="day1StatusBadge">Not Started</span>
+            <div style="min-width:140px">
+              <div class="flex-between text-xs font-semibold mb-1">
+                <span>Day 1 Progress</span>
+                <span id="day1PctText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="day1ProgressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-builder"><i class="fa-solid fa-pen-to-square"></i> Builder &amp; Live Preview</button>
+          <button type="button" class="tab-btn" data-tab="tab-basics"><i class="fa-solid fa-book-open"></i> Resume Basics</button>
+          <button type="button" class="tab-btn" data-tab="tab-ats" id="atsTabBtn"><i class="fa-solid fa-magnifying-glass-chart"></i> ATS Analyzer</button>
+          <button type="button" class="tab-btn" data-tab="tab-activity"><i class="fa-solid fa-list-check"></i> Checklist &amp; Quiz</button>
+        </div>
+
+        <!-- Tab 1: Builder & Live Preview -->
+        <section class="tab-panel active" id="tab-builder">
+          <div class="two-col-split">
+            <!-- Form Column -->
+            <div class="card hide-on-print">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-user-pen" style="color:var(--primary)"></i> Student Information Form</h2>
+                  <p class="card-subtitle">Edit fields below — your resume preview updates in real time.</p>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="loadSampleResumeBtn">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i> Sample Data
+                </button>
+              </div>
+
+              <form id="resumeBuilderForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="resFullName">Full Name <span class="req">*</span></label>
+                    <input type="text" id="resFullName" class="form-control" placeholder="e.g., Rohan Verma" required>
+                    <span class="form-error" id="errResFullName">Please enter your full name.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="resEmail">Email Address <span class="req">*</span></label>
+                    <input type="email" id="resEmail" class="form-control" placeholder="rohan.verma@college.edu" required>
+                    <span class="form-error" id="errResEmail">Please enter a valid email address.</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="resPhone">Phone Number <span class="req">*</span></label>
+                    <input type="tel" id="resPhone" class="form-control" placeholder="+91 98765 43210" required>
+                    <span class="form-error" id="errResPhone">Please enter a valid phone number (at least 7 digits).</span>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="resLinkedin">LinkedIn URL</label>
+                    <input type="url" id="resLinkedin" class="form-control" placeholder="https://linkedin.com/in/rohanverma">
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="resGithub">GitHub URL</label>
+                    <input type="url" id="resGithub" class="form-control" placeholder="https://github.com/rohanverma">
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="resObjective">Career Objective</label>
+                    <textarea id="resObjective" class="form-textarea" placeholder="B.Tech CSE (AI &amp; ML) undergraduate seeking a Software / ML Engineer role to build scalable intelligent systems..."></textarea>
+                  </div>
+                </div>
+
+                <!-- Education Repeater -->
+                <div class="mt-3">
+                  <div class="flex-between mb-2">
+                    <label class="form-label"><i class="fa-solid fa-graduation-cap"></i> Education</label>
+                    <button type="button" class="btn btn-secondary btn-sm" id="addEducationBtn">
+                      <i class="fa-solid fa-plus"></i> Add Education
+                    </button>
+                  </div>
+                  <div id="educationEntriesContainer"></div>
+                </div>
+
+                <div class="form-group mt-3">
+                  <label class="form-label" for="resSkills">Technical Skills (comma-separated)</label>
+                  <textarea id="resSkills" class="form-textarea" style="min-height:70px" placeholder="Python, C++, Java, SQL, Machine Learning, Scikit-learn, Data Structures, Git, HTML/CSS/JavaScript"></textarea>
+                </div>
+
+                <!-- Projects Repeater -->
+                <div class="mt-3">
+                  <div class="flex-between mb-2">
+                    <label class="form-label"><i class="fa-solid fa-folder-open"></i> Projects</label>
+                    <button type="button" class="btn btn-secondary btn-sm" id="addProjectBtn">
+                      <i class="fa-solid fa-plus"></i> Add Project
+                    </button>
+                  </div>
+                  <div id="projectEntriesContainer"></div>
+                </div>
+
+                <div class="form-grid mt-3">
+                  <div class="form-group full">
+                    <label class="form-label" for="resInternships">Internships / Experience</label>
+                    <textarea id="resInternships" class="form-textarea" style="min-height:72px" placeholder="AI Research Intern at ABC Labs (May–Jul 2025): Built NLP classifier achieving 91% F1 score..."></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="resCertifications">Certifications</label>
+                    <textarea id="resCertifications" class="form-textarea" style="min-height:72px" placeholder="Machine Learning Specialization (Coursera), AWS Cloud Practitioner"></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="resAchievements">Achievements</label>
+                    <textarea id="resAchievements" class="form-textarea" style="min-height:72px" placeholder="Finalist at Smart India Hackathon 2025; 300+ DSA problems solved"></textarea>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-4">
+                  <button type="submit" class="btn btn-primary" id="saveResumeBtn">
+                    <i class="fa-solid fa-floppy-disk"></i> Save &amp; Analyze ATS
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="printResumeBtn">
+                    <i class="fa-solid fa-print"></i> Print / Download PDF
+                  </button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Live Preview Column -->
+            <div>
+              <div class="card mb-3 no-print">
+                <div class="flex-between flex-wrap gap-2">
+                  <div>
+                    <div class="font-bold text-sm">Live Resume Preview</div>
+                    <div class="text-xs text-muted">Clean single-column ATS-friendly layout</div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="button" class="btn btn-outline btn-sm" id="editFocusBtn">
+                      <i class="fa-solid fa-pen"></i> Edit Form
+                    </button>
+                    <button type="button" class="btn btn-primary btn-sm" id="downloadPdfBtn">
+                      <i class="fa-solid fa-file-pdf"></i> Download PDF
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="resume-preview-sheet print-only-target" id="resumePreviewSheet" aria-label="Live Resume Preview"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Resume Basics -->
+        <section class="tab-panel" id="tab-basics">
+          <div class="info-grid-2">
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-file-lines" style="color:var(--primary)"></i> What is a Resume? &amp; Resume vs CV</h2>
+              <p class="text-sm text-secondary mb-3">A <strong>resume</strong> is a concise 1–2 page summary of your skills, education, projects, and experience tailored for a specific job role in campus placements.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr><th>Aspect</th><th>Resume</th><th>Curriculum Vitae (CV)</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td><strong>Length</strong></td><td>1 page (freshers) or 2 pages</td><td>2+ pages, comprehensive</td></tr>
+                    <tr><td><strong>Purpose</strong></td><td>Industry / Campus Placements</td><td>Academia, Research, Fellowships</td></tr>
+                    <tr><td><strong>Customization</strong></td><td>Tailored per job description</td><td>Static chronological record</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-layer-group" style="color:var(--secondary)"></i> Important Resume Sections</h2>
+              <ul class="text-sm text-secondary" style="padding-left:18px;display:grid;gap:8px;">
+                <li><strong>Header &amp; Contact:</strong> Full name, professional email, phone, LinkedIn, GitHub/Portfolio.</li>
+                <li><strong>Career Objective:</strong> 2-sentence summary highlighting specialization (CSE AI &amp; ML) and target role.</li>
+                <li><strong>Education:</strong> Degree, university, graduation year, and CGPA/percentage.</li>
+                <li><strong>Technical Skills:</strong> Grouped by Languages, Frameworks/ML, Databases, and Tools.</li>
+                <li><strong>Projects (Crucial for Freshers):</strong> Problem solved, tech stack, and quantifiable impact/metrics.</li>
+                <li><strong>Internships, Certifications &amp; Achievements:</strong> Hackathon wins, coding ratings, verified courses.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-robot" style="color:var(--success)"></i> ATS-Friendly Resume Format</h2>
+              <ul class="text-sm text-secondary" style="padding-left:18px;display:grid;gap:8px;">
+                <li>Use a clean <strong>single-column layout</strong> with standard section headings (Education, Skills, Projects).</li>
+                <li>Avoid text inside tables, complex multi-column sidebars, icons replacing words, or skill progress bars.</li>
+                <li>Use standard fonts (Inter, Arial, Calibri, Georgia) at 10–11.5pt and export as a selectable-text PDF.</li>
+                <li>Include exact role keywords naturally (e.g., <em>Python, SQL, REST API, Machine Learning, Git</em>).</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-triangle-exclamation" style="color:var(--warning)"></i> Common Resume Mistakes</h2>
+              <ul class="text-sm text-secondary" style="padding-left:18px;display:grid;gap:8px;">
+                <li>Listing generic buzzwords ("hardworking team player") without project evidence.</li>
+                <li>Writing passive project descriptions instead of action verbs (<em>Built, Trained, Optimized, Deployed</em>).</li>
+                <li>Using unprofessional email addresses or broken GitHub/LinkedIn links.</li>
+                <li>Leaving out measurable outcomes (accuracy %, latency reduction, users served).</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: ATS Analyzer -->
+        <section class="tab-panel" id="tab-ats">
+          <div class="callout callout-warning mb-3">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              <strong>Simulation Notice:</strong> This is a <strong>basic rule-based simulated ATS checker</strong> built with client-side JavaScript heuristics. It evaluates section completeness, contact details, keywords, and formatting rules—it is <em>not</em> a real employer Applicant Tracking System.
+            </div>
+          </div>
+
+          <div class="two-col-weighted">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-gauge-high" style="color:var(--primary)"></i> ATS Compatibility Report</h2>
+                  <p class="card-subtitle">Score out of 100 based on 7 rule-based checks</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" id="runAtsCheckBtn">
+                  <i class="fa-solid fa-play"></i> Run ATS Check
+                </button>
+              </div>
+              <div id="atsReportContainer"></div>
+            </div>
+
+            <div class="card" style="text-align:center;">
+              <h3 class="card-title flex-center mb-3">Simulated ATS Score</h3>
+              <div class="ats-score-ring" id="atsScoreRing" style="--score:0">
+                <div class="ats-score-inner">
+                  <span id="atsScoreNumber">--</span>
+                  <span class="text-xs text-muted">/ 100</span>
+                </div>
+              </div>
+              <div id="atsScoreVerdict" class="badge badge-neutral mb-2">Not Analyzed Yet</div>
+              <p class="text-xs text-muted" id="atsScoreSummary">Fill in the resume form and click "Run ATS Check" or "Save &amp; Analyze ATS".</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Learning Activity (Checklist + 5-Question Quiz) -->
+        <section class="tab-panel" id="tab-activity">
+          <div class="two-col-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-check-double" style="color:var(--success)"></i> Resume Readiness Checklist</h2>
+                  <p class="card-subtitle">Check off each best practice as you verify your resume.</p>
+                </div>
+                <span class="badge badge-primary" id="checklistCountBadge">0 / 5</span>
+              </div>
+              <div id="resumeChecklistContainer" style="display:grid;gap:10px;"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-circle-question" style="color:var(--primary)"></i> Day 1 Knowledge Quiz (5 Questions)</h2>
+                  <p class="card-subtitle">Complete this quiz + save your resume &amp; checklist to finish Day 1.</p>
+                </div>
+                <span class="badge badge-neutral" id="day1QuizScoreBadge">Not submitted</span>
+              </div>
+              <div id="day1QuizContainer"></div>
+              <button type="button" class="btn btn-primary mt-2" id="submitDay1QuizBtn">
+                <i class="fa-solid fa-paper-plane"></i> Submit Day 1 Quiz
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Prev / Next Day Navigation -->
+        <nav class="day-nav-footer" aria-label="Module Navigation">
+          <a href="index.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back to Dashboard</a>
+          <a href="day2.html" class="btn btn-primary">Next: Day 2 – Aptitude Practice <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Day 1: Resume Builder &amp; ATS Simulator</span>
+        <span>All resume data is stored locally in your browser.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/resume.js"></script>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 6 – Understand Smart AI Workflows | PlaceMate AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <div class="module-hero">
+          <div>
+            <div class="module-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+              <span>/</span>
+              <span>Day 6</span>
+            </div>
+            <h1>Day 6 – Understand Smart AI Workflows</h1>
+            <p class="text-sm text-muted mt-1">Learn workflows vs AI agents, planning patterns, state &amp; conditional edges, and run our rule-based workflow simulator.</p>
+          </div>
+          <div class="module-hero-meta">
+            <span class="badge badge-neutral" id="day6StatusBadge">Not Started</span>
+            <div style="min-width:140px">
+              <div class="flex-between text-xs font-semibold mb-1">
+                <span>Day 6 Progress</span>
+                <span id="day6PctText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="day6ProgressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-wf-sim" id="simulator"><i class="fa-solid fa-diagram-project"></i> Interactive Workflow Simulator</button>
+          <button type="button" class="tab-btn" data-tab="tab-wf-concepts"><i class="fa-solid fa-brain"></i> Workflows, Agents &amp; Planning</button>
+          <button type="button" class="tab-btn" data-tab="tab-wf-assistants"><i class="fa-solid fa-users-gear"></i> Specialized Assistants</button>
+          <button type="button" class="tab-btn" data-tab="tab-wf-activities"><i class="fa-solid fa-circle-question"></i> Matching &amp; 10-Q Quiz</button>
+        </div>
+
+        <!-- Tab 1: Interactive Workflow Visualization & Simulator -->
+        <section class="tab-panel active" id="tab-wf-sim">
+          <div class="callout callout-info mb-3">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              <strong>Simulation Notice:</strong> This workflow engine runs a <strong>rule-based JavaScript state machine</strong> in your browser to visualize how nodes, edges, and conditional routing work.
+            </div>
+          </div>
+
+          <div class="two-col-weighted">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-sliders" style="color:var(--primary)"></i> Workflow Simulator Inputs</h2>
+                  <p class="card-subtitle">Enter student scores to observe conditional routing in action.</p>
+                </div>
+              </div>
+
+              <form id="wfSimForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group full">
+                    <label class="form-label" for="wfStudentName">Student Name <span class="req">*</span></label>
+                    <input type="text" id="wfStudentName" class="form-control" required placeholder="e.g., Ananya Sharma">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wfAptScore">Aptitude Score (0–100) <span class="req">*</span></label>
+                    <input type="number" id="wfAptScore" class="form-control" min="0" max="100" value="52" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wfCodeScore">Coding Score (0–100) <span class="req">*</span></label>
+                    <input type="number" id="wfCodeScore" class="form-control" min="0" max="100" value="76" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wfIvScore">Interview Score (0–100) <span class="req">*</span></label>
+                    <input type="number" id="wfIvScore" class="form-control" min="0" max="100" value="68" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="wfResScore">Resume Score (0–100) <span class="req">*</span></label>
+                    <input type="number" id="wfResScore" class="form-control" min="0" max="100" value="80" required>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3" id="runWorkflowBtn">
+                  <i class="fa-solid fa-play"></i> Run Workflow
+                </button>
+              </form>
+
+              <div class="mt-4" id="wfExecutionOutput"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-sitemap" style="color:var(--purple)"></i> Visual Workflow Graph</h2>
+                  <p class="card-subtitle" id="wfCurrentStepLabel">Current Step: Idle</p>
+                </div>
+              </div>
+              <div class="workflow-diagram" id="wfVisualGraph">
+                <div class="wf-node terminal" data-node="START">START</div>
+                <div class="wf-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="wf-node" data-node="PROFILE">Student Profile</div>
+                <div class="wf-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="wf-node" data-node="RESUME">Resume Analysis</div>
+                <div class="wf-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="wf-node" data-node="APTITUDE">Aptitude Assessment</div>
+                <div class="wf-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="wf-node" data-node="CODING">Coding Assessment</div>
+                <div class="wf-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="wf-node" data-node="INTERVIEW">Interview Preparation</div>
+                <div class="wf-arrow"><i class="fa-solid fa-code-branch"></i> Conditional Edge</div>
+                <div class="wf-branch-row">
+                  <div class="wf-branch-node" data-branch="aptitude">Aptitude Improvement (&lt;60)</div>
+                  <div class="wf-branch-node" data-branch="coding">Coding Practice (&lt;60)</div>
+                  <div class="wf-branch-node" data-branch="interview">Interview Prep (&lt;60)</div>
+                  <div class="wf-branch-node" data-branch="advanced">Advanced Prep (&ge;60 all)</div>
+                </div>
+                <div class="wf-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="wf-node" data-node="ROADMAP">Study Roadmap</div>
+                <div class="wf-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+                <div class="wf-node terminal" data-node="END">END</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Concepts -->
+        <section class="tab-panel" id="tab-wf-concepts">
+          <div class="info-grid-2 mb-3">
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-route" style="color:var(--primary)"></i> Workflow vs AI Agent</h2>
+              <p class="text-sm text-secondary mb-2">A <strong>Workflow</strong> follows a predictable, developer-defined sequence of steps and conditional branches. An <strong>AI Agent</strong> dynamically chooses which tools or steps to invoke based on intermediate observations.</p>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead><tr><th>Feature</th><th>Workflow</th><th>AI Agent</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Control Flow</strong></td><td>Fixed graph / rules</td><td>Dynamic LLM/policy decisions</td></tr>
+                    <tr><td><strong>Predictability</strong></td><td>High &amp; deterministic</td><td>Flexible, exploratory</td></tr>
+                    <tr><td><strong>When to Use</strong></td><td>Standardized placement checks</td><td>Open-ended research or debugging</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-cubes" style="color:var(--secondary)"></i> Workflow Architecture</h2>
+              <ul class="text-sm text-secondary" style="padding-left:18px;display:grid;gap:8px;">
+                <li><strong>State:</strong> Shared dictionary/object passed across every step (e.g., student scores, resume summary, recommendations).</li>
+                <li><strong>Nodes:</strong> Individual processing units (e.g., Resume Analyzer node, Aptitude Evaluator node).</li>
+                <li><strong>Edges:</strong> Fixed transitions connecting Node A → Node B.</li>
+                <li><strong>Conditional Edges:</strong> Branching logic inspecting State (e.g., if aptitude &lt; 60, route to Aptitude Improvement).</li>
+                <li><strong>Workflow Execution:</strong> Stepping from START through nodes while updating State until END.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title mb-3"><i class="fa-solid fa-lightbulb" style="color:var(--warning)"></i> Beginner-Friendly AI Planning Techniques</h2>
+            <div class="info-grid-2">
+              <div class="quiz-question-card" style="margin:0">
+                <div class="font-bold text-sm">1. Task Decomposition</div>
+                <p class="text-xs text-muted mt-1">Breaking a big goal ("Prepare for Placements") into smaller subtasks: Resume → Aptitude → Coding → Interviews.</p>
+              </div>
+              <div class="quiz-question-card" style="margin:0">
+                <div class="font-bold text-sm">2. ReAct (Reason + Act)</div>
+                <p class="text-xs text-muted mt-1">Alternating between Thought ("Student scored 45% in aptitude") and Action ("Fetch 10 percentage practice questions").</p>
+              </div>
+              <div class="quiz-question-card" style="margin:0">
+                <div class="font-bold text-sm">3. Plan-and-Execute</div>
+                <p class="text-xs text-muted mt-1">First generating a 7-day study plan upfront, then executing each day’s node one by one.</p>
+              </div>
+              <div class="quiz-question-card" style="margin:0">
+                <div class="font-bold text-sm">4. Conditional Routing</div>
+                <p class="text-xs text-muted mt-1">Using state thresholds to pick specialized remediation paths instead of treating every student identically.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Multiple Specialized Assistants -->
+        <section class="tab-panel" id="tab-wf-assistants">
+          <div class="card mb-3">
+            <h2 class="card-title mb-2"><i class="fa-solid fa-network-wired" style="color:var(--primary)"></i> How Specialized Assistants Share Workflow State</h2>
+            <p class="text-sm text-secondary">Instead of one giant prompt, multi-assistant architectures assign focused roles. Each assistant reads from and writes back to a <strong>shared state object</strong>.</p>
+          </div>
+          <div class="info-grid-3">
+            <div class="card"><span class="badge badge-primary mb-2">Assistant 1</span><h3 class="font-bold">Resume Assistant</h3><p class="text-xs text-muted mt-1">Reads profile &amp; resume fields; writes <code>state.atsScore</code> and missing sections.</p></div>
+            <div class="card"><span class="badge badge-secondary mb-2">Assistant 2</span><h3 class="font-bold">Aptitude Assistant</h3><p class="text-xs text-muted mt-1">Reads quiz accuracy; writes <code>state.aptitudeGap</code> and topic drills.</p></div>
+            <div class="card"><span class="badge badge-warning mb-2">Assistant 3</span><h3 class="font-bold">Coding Assistant</h3><p class="text-xs text-muted mt-1">Reads solved problem counts; writes <code>state.codingTrack</code> (DSA priority).</p></div>
+            <div class="card"><span class="badge badge-success mb-2">Assistant 4</span><h3 class="font-bold">Interview Assistant</h3><p class="text-xs text-muted mt-1">Reads mock interview scores; writes <code>state.interviewTips</code> (STAR focus).</p></div>
+            <div class="card"><span class="badge badge-primary mb-2">Assistant 5</span><h3 class="font-bold">Placement Planner</h3><p class="text-xs text-muted mt-1">Reads all 4 assistant outputs from shared state and synthesizes the final 7-day roadmap.</p></div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Matching Activity & 10-Question Quiz -->
+        <section class="tab-panel" id="tab-wf-activities">
+          <div class="two-col-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-puzzle-piece" style="color:var(--secondary)"></i> Workflow Concept Matching</h2>
+                  <p class="card-subtitle">Match each architecture term to its correct placement example.</p>
+                </div>
+                <span class="badge badge-neutral" id="wfMatchBadge">Not checked</span>
+              </div>
+              <div id="wfMatchingContainer" style="display:grid;gap:12px;"></div>
+              <button type="button" class="btn btn-primary mt-3" id="checkWfMatchBtn">Check Matches</button>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-circle-question" style="color:var(--primary)"></i> Day 6 Quiz (10 Questions)</h2>
+                  <p class="card-subtitle">Complete simulator + matching + quiz for 100% on Day 6.</p>
+                </div>
+                <span class="badge badge-neutral" id="day6QuizBadge">Not submitted</span>
+              </div>
+              <div id="day6QuizContainer"></div>
+              <button type="button" class="btn btn-primary mt-2" id="submitDay6QuizBtn">Submit Day 6 Quiz</button>
+            </div>
+          </div>
+        </section>
+
+        <nav class="day-nav-footer" aria-label="Module Navigation">
+          <a href="day5.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Previous: Day 5 – Analytics</a>
+          <a href="day7.html" class="btn btn-primary">Next: Day 7 – Placement Assistant <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Day 6: Smart Placement Workflows &amp; AI Planning</span>
+        <span>Interactive rule-based workflow engine running locally.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/workflow.js"></script>
+</body>
+</html>

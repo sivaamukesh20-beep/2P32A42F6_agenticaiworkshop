@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" fill="none">
+  <defs>
+    <linearGradient id="heroCard" x1="0" y1="0" x2="320" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2563EB" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="40" y1="30" x2="280" y2="170" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+  <rect x="10" y="10" width="300" height="180" rx="22" fill="url(#heroCard)" stroke="#6366F1" stroke-opacity="0.25" stroke-width="1.5"/>
+  <rect x="34" y="34" width="120" height="16" rx="8" fill="url(#accentGrad)" fill-opacity="0.85"/>
+  <rect x="34" y="62" width="170" height="10" rx="5" fill="#6366F1" fill-opacity="0.35"/>
+  <rect x="34" y="80" width="140" height="10" rx="5" fill="#6366F1" fill-opacity="0.25"/>
+  <circle cx="246" cy="94" r="40" fill="url(#accentGrad)" fill-opacity="0.18" stroke="#7C3AED" stroke-width="2.5"/>
+  <path d="M230 94l10 10 22-22" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="116" width="58" height="44" rx="10" fill="#FFFFFF" fill-opacity="0.9" stroke="#CBD5E1"/>
+  <rect x="104" y="116" width="58" height="44" rx="10" fill="#FFFFFF" fill-opacity="0.9" stroke="#CBD5E1"/>
+  <rect x="174" y="116" width="58" height="44" rx="10" fill="#FFFFFF" fill-opacity="0.9" stroke="#CBD5E1"/>
+  <path d="M48 144l10-12 8 7 12-15" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="133" cy="138" r="10" stroke="#2563EB" stroke-width="2.5"/>
+  <path d="M188 134h30m-30 10h20" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 7 – Build Your Smart Placement Assistant | PlaceMate AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <div class="module-hero">
+          <div>
+            <div class="module-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+              <span>/</span>
+              <span>Day 7</span>
+            </div>
+            <h1>Day 7 – Build Your Smart Placement Assistant</h1>
+            <p class="text-sm text-muted mt-1">Learn Python environment setup, Pydantic state, checkpoints, human-in-the-loop approval, and run the final capstone simulator.</p>
+          </div>
+          <div class="module-hero-meta">
+            <span class="badge badge-neutral" id="day7StatusBadge">Not Started</span>
+            <div style="min-width:140px">
+              <div class="flex-between text-xs font-semibold mb-1">
+                <span>Day 7 Progress</span>
+                <span id="day7PctText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="day7ProgressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-capstone" id="capstone"><i class="fa-solid fa-robot"></i> Final Capstone Simulator</button>
+          <button type="button" class="tab-btn" data-tab="tab-architecture"><i class="fa-solid fa-code"></i> Dev Setup, State &amp; Python Guide</button>
+          <button type="button" class="tab-btn" data-tab="tab-day7-quiz"><i class="fa-solid fa-circle-question"></i> Final Quiz (10 Qs)</button>
+          <button type="button" class="tab-btn" data-tab="tab-certificate" id="certificateTabBtn"><i class="fa-solid fa-award"></i> Completion Certificate</button>
+        </div>
+
+        <!-- Tab 1: Final Capstone Simulator -->
+        <section class="tab-panel active" id="tab-capstone">
+          <div class="callout callout-info mb-3 hide-on-print">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              <strong>Frontend Simulation Notice:</strong> This Capstone Simulator runs 100% in browser JavaScript with LocalStorage checkpoints and simulated Human-in-the-Loop email review. Python/LangGraph is <em>not</em> executed in the browser; educational Python examples are shown in the <strong>Dev Setup, State &amp; Python Guide</strong> tab.
+            </div>
+          </div>
+
+          <div class="two-col-weighted">
+            <!-- Left: Inputs & Controls -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-sliders" style="color:var(--primary)"></i> Student Profile &amp; Controls</h2>
+                  <p class="card-subtitle">Thread ID: <code id="capThreadIdDisplay">thread_placemate_001</code></p>
+                </div>
+                <div class="flex align-center gap-2">
+                  <button type="button" class="btn btn-secondary btn-sm" id="capSampleProfileBtn">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Sample Profile
+                  </button>
+                  <span class="badge badge-neutral" id="capCheckpointBadge">No Checkpoint</span>
+                </div>
+              </div>
+
+              <form id="capstoneForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="capName">Student Name <span class="req">*</span></label>
+                    <input type="text" id="capName" class="form-control" required placeholder="e.g., Ananya Sharma">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="capGoal">Career Goal <span class="req">*</span></label>
+                    <input type="text" id="capGoal" class="form-control" required placeholder="AI / Software Engineer">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="capAptLevel">Aptitude Level</label>
+                    <select id="capAptLevel" class="form-select">
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate" selected>Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="capCodeLevel">Coding Level</label>
+                    <select id="capCodeLevel" class="form-select">
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate" selected>Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="capIvConf">Interview Confidence</label>
+                    <select id="capIvConf" class="form-select">
+                      <option value="Low">Low</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="capResumeScore">Resume Score (0–100) <span class="req">*</span></label>
+                    <input type="number" id="capResumeScore" class="form-control" min="0" max="100" value="75" required>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2 mt-3">
+                  <button type="submit" class="btn btn-primary" id="capRunBtn">
+                    <i class="fa-solid fa-play"></i> Run Placement Workflow
+                  </button>
+                  <button type="button" class="btn btn-warning" id="capPauseBtn">
+                    <i class="fa-solid fa-pause"></i> Pause &amp; Save Checkpoint
+                  </button>
+                  <button type="button" class="btn btn-secondary" id="capResumeBtn">
+                    <i class="fa-solid fa-forward"></i> Resume Checkpoint
+                  </button>
+                </div>
+              </form>
+
+              <!-- Human-in-the-Loop Coordinator Email Review -->
+              <div class="card mt-4" style="background:var(--bg-subtle);" id="hitlApprovalCard">
+                <div class="flex-between mb-2">
+                  <h3 class="font-bold text-sm"><i class="fa-solid fa-user-shield" style="color:var(--warning)"></i> Human-in-the-Loop Approval Gate</h3>
+                  <span class="badge badge-warning" id="hitlStatusBadge">Pending Review</span>
+                </div>
+                <p class="text-xs text-muted mb-2">Before finalizing, review the simulated email draft prepared for your Campus Placement Coordinator (no real email is sent):</p>
+                <div class="quiz-question-card" style="background:var(--bg-surface);margin-bottom:12px;" id="hitlEmailDraftBox">
+                  Run or Pause the workflow to generate the coordinator email draft for review.
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-success btn-sm" id="hitlApproveBtn">
+                    <i class="fa-solid fa-check"></i> Approve &amp; Resume
+                  </button>
+                  <button type="button" class="btn btn-danger btn-sm" id="hitlRejectBtn">
+                    <i class="fa-solid fa-xmark"></i> Reject (Request Revision)
+                  </button>
+                </div>
+                <div class="mt-2 text-xs font-semibold" id="hitlOutcomeMsg"></div>
+              </div>
+            </div>
+
+            <!-- Right: Specialized Assistant Steps + Report -->
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-clipboard-list" style="color:var(--success)"></i> Multi-Assistant Execution &amp; Report</h2>
+                  <p class="card-subtitle">Live state trace across all 5 specialized simulated agents</p>
+                </div>
+              </div>
+              <div id="capstoneReportArea">
+                <p class="text-sm text-muted">Click <strong>Run Placement Workflow</strong> or <strong>Pause &amp; Save Checkpoint</strong> to inspect the agent pipeline and final report.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Dev Setup, State & Python/LangGraph Educational Guide -->
+        <section class="tab-panel" id="tab-architecture">
+          <div class="callout callout-warning mb-3">
+            <i class="fa-solid fa-code"></i>
+            <div>
+              <strong>Educational Code Reference:</strong> The Python and LangGraph snippets below are for learning how a real backend version of PlaceMate AI is structured. They do not execute inside this browser app.
+            </div>
+          </div>
+
+          <div class="info-grid-2 mb-3">
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-terminal" style="color:var(--primary)"></i> A. Development Environment Setup</h2>
+              <ul class="text-sm text-secondary mb-3" style="padding-left:18px;display:grid;gap:6px;">
+                <li><strong>VS Code &amp; Folder Structure:</strong> Separate <code>agents/</code>, <code>state.py</code>, <code>graph.py</code>, and <code>.env</code>.</li>
+                <li><strong>Virtual Environment:</strong> Isolate dependencies with <code>venv</code>.</li>
+                <li><strong>API Key Security:</strong> Store keys in <code>.env</code> and exclude <code>.env</code> via <code>.gitignore</code> so secrets are never pushed to GitHub.</li>
+              </ul>
+              <pre class="code-block"># 1. Create &amp; activate Python virtual environment
+python -m venv .venv
+# Windows PowerShell: .venv\Scripts\Activate.ps1
+# macOS/Linux: source .venv/bin/activate
+
+# 2. Install dependencies
+pip install langgraph pydantic python-dotenv
+
+# .gitignore
+.venv/
+.env
+__pycache__/</pre>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-database" style="color:var(--secondary)"></i> B &amp; C. Multi-Agent State (Pydantic)</h2>
+              <p class="text-sm text-secondary mb-2">Each specialized agent (Resume, Aptitude, Coding, Interview, Planner) reads and updates structured fields in a validated shared state.</p>
+              <pre class="code-block">from typing import List, Optional
+from pydantic import BaseModel, Field
+
+class PlacementState(BaseModel):
+    student_name: str
+    career_goal: str
+    resume_score: int = Field(ge=0, le=100)
+    strengths: List[str] = []
+    weaknesses: List[str] = []
+    roadmap: List[str] = []
+    human_approved: Optional[bool] = None</pre>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-bookmark" style="color:var(--success)"></i> D. Checkpoints &amp; Thread IDs</h2>
+              <p class="text-sm text-secondary mb-2">A <strong>checkpoint</strong> snapshots workflow state at every node keyed by a <code>thread_id</code>. If execution pauses or restarts, loading the same <code>thread_id</code> resumes seamlessly.</p>
+              <pre class="code-block"># Conceptual LangGraph checkpointer usage
+from langgraph.checkpoint.memory import MemorySaver
+
+memory = MemorySaver()
+app = graph.compile(
+    checkpointer=memory,
+    interrupt_before=["send_coordinator_email"]
+)
+config = {"configurable": {"thread_id": "student_001"}}</pre>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-hand" style="color:var(--warning)"></i> E. Human-in-the-Loop Approval</h2>
+              <p class="text-sm text-secondary mb-2">Before high-impact actions (like emailing a placement coordinator), the workflow interrupts, displays the draft to the student, and only proceeds after explicit Approval.</p>
+              <pre class="code-block"># Resume after human review
+if user_decision == "approve":
+    app.update_state(config, {"human_approved": True})
+    final_state = app.invoke(None, config)
+else:
+    print("Revision requested by student.")</pre>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Final 10-Question Quiz -->
+        <section class="tab-panel" id="tab-day7-quiz">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-circle-question" style="color:var(--primary)"></i> Day 7 Final Quiz (10 Questions)</h2>
+                <p class="card-subtitle">Covers dev setup, .env security, Pydantic state, checkpoints, thread IDs, and human-in-the-loop.</p>
+              </div>
+              <span class="badge badge-neutral" id="day7QuizBadge">Not submitted</span>
+            </div>
+            <div id="day7QuizContainer"></div>
+            <button type="button" class="btn btn-primary mt-2" id="submitDay7QuizBtn">
+              <i class="fa-solid fa-paper-plane"></i> Submit Final Quiz
+            </button>
+          </div>
+        </section>
+
+        <!-- Tab 4: Completion Certificate -->
+        <section class="tab-panel" id="tab-certificate">
+          <div id="certificateSectionContent"></div>
+        </section>
+
+        <nav class="day-nav-footer" aria-label="Module Navigation">
+          <a href="day6.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Previous: Day 6 – AI Workflows</a>
+          <a href="index.html" class="btn btn-primary"><i class="fa-solid fa-house"></i> Return to Dashboard</a>
+        </nav>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Day 7: Smart Placement Assistant Capstone</span>
+        <span>Completion certificate unlocks only when all 7 modules reach 100%.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2 – Master Placement Aptitude | PlaceMate AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <div class="module-hero">
+          <div>
+            <div class="module-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+              <span>/</span>
+              <span>Day 2</span>
+            </div>
+            <h1>Day 2 – Master Placement Aptitude</h1>
+            <p class="text-sm text-muted mt-1">Practice 30 verified Quantitative, Logical, and Verbal questions or take the 15-minute timed test.</p>
+          </div>
+          <div class="module-hero-meta">
+            <span class="badge badge-neutral" id="day2StatusBadge">Not Started</span>
+            <div style="min-width:140px">
+              <div class="flex-between text-xs font-semibold mb-1">
+                <span>Day 2 Progress</span>
+                <span id="day2PctText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="day2ProgressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Progress Summary Bar -->
+        <div class="info-grid-3 mb-4" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Questions Attempted</div>
+            <div class="font-bold mt-1" style="font-size:1.35rem" id="aptStatAttempted">0 / 30</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Practice Accuracy</div>
+            <div class="font-bold mt-1" style="font-size:1.35rem" id="aptStatAccuracy">Not attempted</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Best Timed Quiz Score</div>
+            <div class="font-bold mt-1" style="font-size:1.35rem" id="aptStatBest">Not attempted</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Topics Explored</div>
+            <div class="font-bold mt-1" style="font-size:1.35rem" id="aptStatTopics">0 / 6</div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-topics"><i class="fa-solid fa-shapes"></i> Topic Selection</button>
+          <button type="button" class="tab-btn" data-tab="tab-practice" id="practiceTabBtn"><i class="fa-solid fa-pen-ruler"></i> Practice Arena (30 Qs)</button>
+          <button type="button" class="tab-btn" data-tab="tab-timed" id="timedQuizTabBtn"><i class="fa-solid fa-stopwatch"></i> 15-Min Timed Quiz</button>
+          <button type="button" class="tab-btn" data-tab="tab-history"><i class="fa-solid fa-clock-rotate-left"></i> Quiz History</button>
+        </div>
+
+        <!-- Tab 1: Topics -->
+        <section class="tab-panel active" id="tab-topics">
+          <div class="info-grid-3" id="aptitudeTopicsGrid"></div>
+        </section>
+
+        <!-- Tab 2: Practice Arena -->
+        <section class="tab-panel" id="tab-practice">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-bullseye" style="color:var(--primary)"></i> Interactive Practice Questions</h2>
+                <p class="card-subtitle">Filter by category or difficulty, submit an option, and read step-by-step explanations.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <select id="aptCategoryFilter" class="form-select" style="width:auto" aria-label="Filter by category">
+                  <option value="all">All Categories</option>
+                  <option value="Quantitative">Quantitative Aptitude</option>
+                  <option value="Logical">Logical Reasoning</option>
+                  <option value="Verbal">Verbal Ability</option>
+                </select>
+                <select id="aptDifficultyFilter" class="form-select" style="width:auto" aria-label="Filter by difficulty">
+                  <option value="all">All Difficulties</option>
+                  <option value="Easy">Easy</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Hard">Hard</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="practiceQuestionBox"></div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Timed Quiz -->
+        <section class="tab-panel" id="tab-timed">
+          <div class="card" id="timedQuizSetupCard">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-stopwatch" style="color:var(--warning)"></i> 10-Question Timed Placement Quiz</h2>
+                <p class="card-subtitle">Simulate a real placement aptitude round with a 15-minute countdown timer.</p>
+              </div>
+              <button type="button" class="btn btn-primary" id="startTimedQuizBtn">
+                <i class="fa-solid fa-play"></i> Start 15-Min Quiz
+              </button>
+            </div>
+            <div class="info-grid-3">
+              <div class="callout callout-info"><i class="fa-solid fa-list-ol"></i><div><strong>10 Mixed Questions</strong><br><span class="text-xs">Across Quantitative, Logical &amp; Verbal</span></div></div>
+              <div class="callout callout-warning"><i class="fa-solid fa-hourglass-half"></i><div><strong>15 Minutes Limit</strong><br><span class="text-xs">Auto-submits if timer reaches 00:00</span></div></div>
+              <div class="callout callout-success"><i class="fa-solid fa-chart-simple"></i><div><strong>Instant Analytics</strong><br><span class="text-xs">Saved directly to your Quiz History</span></div></div>
+            </div>
+          </div>
+
+          <div class="card hidden" id="timedQuizActiveCard">
+            <div class="card-header flex-wrap">
+              <div>
+                <span class="badge badge-primary" id="timedQuizProgressBadge">Question 1 of 10</span>
+              </div>
+              <div class="timer-pill" id="timedQuizTimer">
+                <i class="fa-solid fa-clock"></i> <span id="timerDisplay">15:00</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-1 mb-3" id="timedQuizNavPills" aria-label="Quiz Question Navigator"></div>
+            <div id="timedQuizQuestionsArea"></div>
+            <div class="flex-between mt-3">
+              <button type="button" class="btn btn-secondary" id="timedPrevBtn"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+              <div class="flex gap-2">
+                <button type="button" class="btn btn-secondary" id="timedNextBtn">Next <i class="fa-solid fa-arrow-right"></i></button>
+                <button type="button" class="btn btn-success" id="timedSubmitBtn"><i class="fa-solid fa-check"></i> Finish &amp; Submit</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card hidden" id="timedQuizResultCard"></div>
+        </section>
+
+        <!-- Tab 4: Quiz History -->
+        <section class="tab-panel" id="tab-history">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-trophy" style="color:var(--primary)"></i> Timed Quiz Attempt History</h2>
+                <p class="card-subtitle">Track your accuracy and time efficiency across attempts.</p>
+              </div>
+            </div>
+            <div id="aptQuizHistoryTable"></div>
+          </div>
+        </section>
+
+        <nav class="day-nav-footer" aria-label="Module Navigation">
+          <a href="day1.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Previous: Day 1 – Resume</a>
+          <a href="day3.html" class="btn btn-primary">Next: Day 3 – Mock Interview <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Day 2: Aptitude &amp; Logical Reasoning</span>
+        <span>30 verified questions + timed test simulator.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/aptitude.js"></script>
+</body>
+</html>

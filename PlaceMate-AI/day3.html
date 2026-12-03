@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3 – Practice Your Placement Interview | PlaceMate AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <div class="module-hero">
+          <div>
+            <div class="module-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+              <span>/</span>
+              <span>Day 3</span>
+            </div>
+            <h1>Day 3 – Practice Your Placement Interview</h1>
+            <p class="text-sm text-muted mt-1">Prepare HR, Technical, and Project-Based answers using the STAR method and our rule-based mock simulator.</p>
+          </div>
+          <div class="module-hero-meta">
+            <span class="badge badge-neutral" id="day3StatusBadge">Not Started</span>
+            <div style="min-width:140px">
+              <div class="flex-between text-xs font-semibold mb-1">
+                <span>Day 3 Progress</span>
+                <span id="day3PctText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="day3ProgressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-simulator"><i class="fa-solid fa-microphone-lines"></i> Mock Interview Simulator</button>
+          <button type="button" class="tab-btn" data-tab="tab-prep"><i class="fa-solid fa-book"></i> Interview Prep &amp; STAR</button>
+          <button type="button" class="tab-btn" data-tab="tab-qbank"><i class="fa-solid fa-comments"></i> HR &amp; Technical Q-Bank</button>
+          <button type="button" class="tab-btn" data-tab="tab-iv-history"><i class="fa-solid fa-clock-rotate-left"></i> Interview History</button>
+        </div>
+
+        <!-- Tab 1: Interactive Mock Interview Simulator -->
+        <section class="tab-panel active" id="tab-simulator">
+          <div class="callout callout-info mb-3">
+            <i class="fa-solid fa-circle-info"></i>
+            <div>
+              <strong>Rule-Based Simulation Notice:</strong> This mock interview evaluates your typed answers locally using word count, sentence completeness, and domain keyword checks. It does <em>not</em> analyze voice, webcam video, facial expressions, or run an external LLM.
+            </div>
+          </div>
+
+          <div class="card" id="ivSetupCard">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-play-circle" style="color:var(--primary)"></i> Choose Interview Category</h2>
+                <p class="card-subtitle">Complete a mock session (5 questions) to mark Day 3 completed and update Interview Readiness.</p>
+              </div>
+            </div>
+            <div class="info-grid-3" id="ivCategoryCards">
+              <div class="card card-hover">
+                <span class="badge badge-primary mb-2">Category 1</span>
+                <h3 class="font-bold">HR Interview</h3>
+                <p class="text-sm text-muted mt-1">Self-introduction, strengths, weaknesses, motivation, and behavioral STAR prompts.</p>
+                <button type="button" class="btn btn-primary mt-3 start-iv-btn" data-category="HR">Start HR Mock</button>
+              </div>
+              <div class="card card-hover">
+                <span class="badge badge-secondary mb-2">Category 2</span>
+                <h3 class="font-bold">Technical Interview</h3>
+                <p class="text-sm text-muted mt-1">Core CS: Python/Java/C++, OOP, DBMS, OS, Networks, DSA, and AI/ML fundamentals.</p>
+                <button type="button" class="btn btn-primary mt-3 start-iv-btn" data-category="Technical">Start Technical Mock</button>
+              </div>
+              <div class="card card-hover">
+                <span class="badge badge-success mb-2">Category 3</span>
+                <h3 class="font-bold">Project-Based Interview</h3>
+                <p class="text-sm text-muted mt-1">Explain architecture, trade-offs, dataset choices, challenges, and team contributions.</p>
+                <button type="button" class="btn btn-primary mt-3 start-iv-btn" data-category="Project">Start Project Mock</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card hidden" id="ivActiveCard">
+            <div class="card-header flex-wrap">
+              <div>
+                <span class="badge badge-primary" id="ivCatBadge">HR Interview</span>
+                <span class="badge badge-neutral" id="ivProgressBadge">Question 1 of 5</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="ivCancelBtn">Exit Session</button>
+            </div>
+
+            <div class="interview-stage">
+              <div class="interview-question-box">
+                <div class="text-xs font-bold text-muted uppercase">Interviewer Prompt</div>
+                <h3 class="font-bold mt-1" style="font-size:1.1rem;" id="ivQuestionText"></h3>
+                <div class="text-xs text-muted mt-2" id="ivHintText"></div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="ivAnswerInput">Your Answer</label>
+                <textarea id="ivAnswerInput" class="form-textarea" style="min-height:130px" placeholder="Type a clear, structured response (aim for 30–80 words with concrete examples)..."></textarea>
+              </div>
+
+              <div id="ivFeedbackBox" class="mt-3 hidden"></div>
+
+              <div class="flex-between flex-wrap gap-2 mt-3">
+                <button type="button" class="btn btn-primary" id="ivSubmitAnswerBtn">
+                  <i class="fa-solid fa-paper-plane"></i> Submit Answer
+                </button>
+                <div class="flex gap-2">
+                  <button type="button" class="btn btn-secondary hidden" id="ivNextQuestionBtn">
+                    Next Question <i class="fa-solid fa-arrow-right"></i>
+                  </button>
+                  <button type="button" class="btn btn-success hidden" id="ivFinishBtn">
+                    <i class="fa-solid fa-flag-checkered"></i> Finish Interview
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card hidden" id="ivSummaryCard"></div>
+        </section>
+
+        <!-- Tab 2: Interview Preparation & STAR -->
+        <section class="tab-panel" id="tab-prep">
+          <div class="info-grid-2">
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-user-tie" style="color:var(--primary)"></i> HR vs Technical Interview</h2>
+              <p class="text-sm text-secondary mb-2">An <strong>interview</strong> is a structured conversation to evaluate both your problem-solving skills and your cultural fit for the team.</p>
+              <ul class="text-sm text-secondary" style="padding-left:18px;display:grid;gap:8px;">
+                <li><strong>HR Interview:</strong> Assesses communication clarity, attitude, adaptability, career goals, and honesty.</li>
+                <li><strong>Technical Interview:</strong> Tests core CS fundamentals (DSA, OOP, DBMS, OS, CN), coding logic, and AI/ML project depth.</li>
+                <li><strong>Communication Skills:</strong> Speak concisely, pause before answering, and avoid filler words.</li>
+                <li><strong>Body Language:</strong> Maintain steady eye contact, upright posture, and a calm, polite tone.</li>
+              </ul>
+            </div>
+
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-star" style="color:var(--warning)"></i> The STAR Method (Behavioral Answers)</h2>
+              <div style="display:grid;gap:10px;">
+                <div class="callout callout-info"><strong>S – Situation:</strong><span>Set the context briefly (e.g., "During our 3rd-year hackathon...").</span></div>
+                <div class="callout callout-info"><strong>T – Task:</strong><span>Describe your specific responsibility or challenge.</span></div>
+                <div class="callout callout-info"><strong>A – Action:</strong><span>Explain the exact technical or collaborative steps <em>you</em> took.</span></div>
+                <div class="callout callout-success"><strong>R – Result:</strong><span>Share the measurable outcome (e.g., "Reduced API latency by 35%").</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card mt-3">
+            <h2 class="card-title mb-2"><i class="fa-solid fa-lightbulb" style="color:var(--success)"></i> Sample Answer Structures &amp; Practical Tips</h2>
+            <div class="info-grid-3">
+              <div class="quiz-question-card" style="margin:0">
+                <div class="font-bold text-sm mb-1">"Tell me about yourself" (Present-Past-Future)</div>
+                <p class="text-xs text-muted">1) Present: B.Tech CSE (AI &amp; ML) student skilled in Python &amp; DSA. 2) Past: Built X project &amp; internship. 3) Future: Excited to contribute to your engineering team.</p>
+              </div>
+              <div class="quiz-question-card" style="margin:0">
+                <div class="font-bold text-sm mb-1">"What is your weakness?"</div>
+                <p class="text-xs text-muted">Mention a real, non-fatal habit (e.g., over-polishing UI details) and immediately explain the concrete system you use to fix it (time-boxing tasks).</p>
+              </div>
+              <div class="quiz-question-card" style="margin:0">
+                <div class="font-bold text-sm mb-1">Explaining Projects</div>
+                <p class="text-xs text-muted">Cover: Problem Statement → Architecture/Tech Stack → Your Role → Biggest Bug Solved → Measurable Outcome.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: HR & Technical Question Bank -->
+        <section class="tab-panel" id="tab-qbank">
+          <div class="two-col-split">
+            <div class="card">
+              <h2 class="card-title mb-3"><i class="fa-solid fa-handshake" style="color:var(--primary)"></i> Essential HR Questions</h2>
+              <div id="hrGuideList" style="display:grid;gap:10px;"></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title mb-3"><i class="fa-solid fa-microchip" style="color:var(--secondary)"></i> Core Technical Topics &amp; Questions</h2>
+              <div id="techGuideList" style="display:grid;gap:10px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 4: Interview History -->
+        <section class="tab-panel" id="tab-iv-history">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-history" style="color:var(--primary)"></i> Saved Mock Interview History</h2>
+                <p class="card-subtitle">Review your past simulated practice scores and dates.</p>
+              </div>
+            </div>
+            <div id="ivHistoryContainer"></div>
+          </div>
+        </section>
+
+        <nav class="day-nav-footer" aria-label="Module Navigation">
+          <a href="day2.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Previous: Day 2 – Aptitude</a>
+          <a href="day4.html" class="btn btn-primary">Next: Day 4 – Coding Practice <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Day 3: AI Mock Interview Simulator</span>
+        <span>Rule-based answer feedback saved locally in LocalStorage.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/interview.js"></script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+/* ==========================================================================
+   PlaceMate AI - Module & Lesson Pages Styles (day1.html - day7.html)
+   ========================================================================== */
+
+.module-hero {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px 26px;
+  margin-bottom: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.module-breadcrumb {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.module-breadcrumb a:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.module-hero h1 {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.module-hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.two-col-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.two-col-weighted {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.info-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.info-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* Day 1: Live A4 Resume Preview */
+.resume-preview-sheet {
+  background: #ffffff;
+  color: #1e293b;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 28px 32px;
+  box-shadow: var(--shadow-md);
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+  line-height: 1.48;
+  font-size: 0.88rem;
+}
+
+.resume-preview-sheet h2 {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.resume-contact-line {
+  font-size: 0.8rem;
+  color: #475569;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #4f46e5;
+}
+
+.resume-section-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #4f46e5;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 3px;
+}
+
+.resume-entry {
+  margin-bottom: 8px;
+}
+
+.resume-entry-title {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.resume-entry-sub {
+  font-size: 0.8rem;
+  color: #64748b;
+}
+
+.repeatable-item {
+  border: 1px solid var(--border-color);
+  background: var(--bg-subtle);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+/* ATS Gauge */
+.ats-score-ring {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: conic-gradient(var(--primary) calc(var(--score, 0) * 1%), var(--bg-subtle) 0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.ats-score-inner {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.45rem;
+}
+
+/* Day 2: Aptitude Timer & Topic Cards */
+.timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--warning-bg);
+  color: #b45309;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="dark"] .timer-pill {
+  color: #fbbf24;
+}
+
+/* Day 3: Interview Simulator */
+.interview-stage {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 22px;
+}
+
+.interview-question-box {
+  background: var(--bg-surface);
+  border-left: 4px solid var(--primary);
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  margin-bottom: 16px;
+}
+
+/* Day 4: Coding Practice Editor */
+.coding-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.problem-list {
+  max-height: 620px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.problem-item {
+  padding: 11px 13px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: var(--bg-surface);
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  transition: all var(--transition);
+  text-align: left;
+  width: 100%;
+}
+
+.problem-item:hover {
+  border-color: var(--primary);
+}
+
+.problem-item.active {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.code-editor-area {
+  width: 100%;
+  min-height: 230px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid #334155;
+  resize: vertical;
+}
+
+.console-output {
+  background: #020617;
+  color: #34d399;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  min-height: 86px;
+  white-space: pre-wrap;
+}
+
+/* Day 6 & 7: Workflow Nodes & Edges */
+.workflow-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px;
+  background: var(--bg-subtle);
+  border-radius: var(--radius-lg);
+}
+
+.wf-node {
+  width: 100%;
+  max-width: 340px;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 2px solid var(--border-color);
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: all 0.3s ease;
+}
+
+.wf-node.terminal {
+  border-radius: 999px;
+  max-width: 180px;
+  background: var(--primary-light);
+  border-color: var(--primary);
+}
+
+.wf-node.running {
+  border-color: var(--warning);
+  background: var(--warning-bg);
+  transform: scale(1.03);
+  box-shadow: var(--shadow-md);
+}
+
+.wf-node.done {
+  border-color: var(--success);
+  background: var(--success-bg);
+}
+
+.wf-arrow {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.wf-branch-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.wf-branch-node {
+  padding: 10px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 2px dashed var(--border-strong);
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.wf-branch-node.selected-route {
+  border-style: solid;
+  border-color: var(--primary);
+  background: var(--primary-light);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Day 7: Certificate Frame */
+.certificate-sheet {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f172a;
+  border: 8px double #4f46e5;
+  border-radius: 16px;
+  padding: 40px 32px;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.certificate-name {
+  font-size: 1.9rem;
+  font-weight: 800;
+  color: #4f46e5;
+  margin: 14px 0;
+  border-bottom: 2px solid #cbd5e1;
+  display: inline-block;
+  padding: 0 24px 6px;
+}
+
+/* Prev / Next Footer Navigation */
+.day-nav-footer {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

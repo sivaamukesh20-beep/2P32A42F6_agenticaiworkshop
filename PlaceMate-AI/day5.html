@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 5 – Track Your Placement Readiness | PlaceMate AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <div class="module-hero">
+          <div>
+            <div class="module-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+              <span>/</span>
+              <span>Day 5</span>
+            </div>
+            <h1>Day 5 – Track Your Placement Readiness</h1>
+            <p class="text-sm text-muted mt-1">Analyze your real saved scores across modules, inspect skill gaps, generate a 7-day study roadmap, and track daily tasks.</p>
+          </div>
+          <div class="module-hero-meta">
+            <span class="badge badge-neutral" id="day5StatusBadge">Not Started</span>
+            <div style="min-width:140px">
+              <div class="flex-between text-xs font-semibold mb-1">
+                <span>Day 5 Progress</span>
+                <span id="day5PctText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="day5ProgressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Performance Dashboard KPIs -->
+        <section class="info-grid-3 mb-4" style="grid-template-columns:repeat(5,minmax(0,1fr));" aria-label="Performance Dashboard">
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Resume ATS Score</div>
+            <div class="font-bold mt-1" style="font-size:1.3rem" id="perfAtsScore">Not attempted</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Aptitude Accuracy</div>
+            <div class="font-bold mt-1" style="font-size:1.3rem" id="perfAptScore">Not attempted</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Interview Practice</div>
+            <div class="font-bold mt-1" style="font-size:1.3rem" id="perfIvScore">Not attempted</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Coding Completion</div>
+            <div class="font-bold mt-1" style="font-size:1.3rem" id="perfCodeScore">Not attempted</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Overall Preparation</div>
+            <div class="font-bold mt-1" style="font-size:1.3rem;color:var(--primary)" id="perfOverallScore">Not attempted</div>
+          </div>
+        </section>
+
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="tab-charts"><i class="fa-solid fa-chart-pie"></i> Charts &amp; Skill Analysis</button>
+          <button type="button" class="tab-btn" data-tab="tab-planner" id="plannerTabBtn"><i class="fa-solid fa-calendar-week"></i> Study Roadmap Generator</button>
+          <button type="button" class="tab-btn" data-tab="tab-tasks"><i class="fa-solid fa-list-check"></i> Daily Tasks Tracker</button>
+        </div>
+
+        <!-- Tab 1: Charts & Skill Analysis -->
+        <section class="tab-panel active" id="tab-charts">
+          <div class="two-col-split mb-4">
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-calculator" style="color:var(--primary)"></i> Aptitude Performance</h2>
+              <p class="card-subtitle mb-3">Accuracy across attempted Quantitative, Logical, and Verbal questions</p>
+              <div style="height:240px;position:relative;"><canvas id="aptitudePerfChart"></canvas></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-code" style="color:var(--secondary)"></i> Coding Progress by Difficulty</h2>
+              <p class="card-subtitle mb-3">Completed vs remaining challenges (Easy, Medium, Hard)</p>
+              <div style="height:240px;position:relative;"><canvas id="codingProgressChart"></canvas></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-chart-line" style="color:var(--success)"></i> Module Activity Distribution</h2>
+              <p class="card-subtitle mb-3">Recorded activity events &amp; completion across Day 1–7</p>
+              <div style="height:240px;position:relative;"><canvas id="weeklyActivityChart"></canvas></div>
+            </div>
+            <div class="card">
+              <h2 class="card-title mb-2"><i class="fa-solid fa-bullseye" style="color:var(--purple)"></i> Overall Readiness Breakdown</h2>
+              <p class="card-subtitle mb-3">Normalized percentage across core placement pillars</p>
+              <div style="height:240px;position:relative;"><canvas id="overallReadinessChart"></canvas></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-magnifying-glass-chart" style="color:var(--primary)"></i> Rule-Based Skill Analysis</h2>
+                <p class="card-subtitle">Strong (&ge; 70%), Needs Improvement (50%–69%), Weak (&lt; 50% or unattempted). Calculated directly from your saved Day 1–4 records.</p>
+              </div>
+            </div>
+            <div class="info-grid-3" id="skillAnalysisGrid"></div>
+          </div>
+        </section>
+
+        <!-- Tab 2: Study Roadmap Generator -->
+        <section class="tab-panel" id="tab-planner">
+          <div class="two-col-weighted">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--primary)"></i> Personalized Study Roadmap Generator</h2>
+                  <p class="card-subtitle">Rule-based planner allocates daily hours based on your weakest areas and goal.</p>
+                </div>
+              </div>
+              <form id="roadmapGeneratorForm" novalidate>
+                <div class="form-grid">
+                  <div class="form-group">
+                    <label class="form-label" for="rmName">Student Name <span class="req">*</span></label>
+                    <input type="text" id="rmName" class="form-control" required placeholder="Your name">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="rmCompany">Target Company (Optional)</label>
+                    <input type="text" id="rmCompany" class="form-control" placeholder="e.g., Infosys, Amazon, NVIDIA">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="rmHours">Daily Study Hours <span class="req">*</span></label>
+                    <input type="number" id="rmHours" class="form-control" min="1" max="12" value="3" required>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="rmAptLevel">Current Aptitude Level</label>
+                    <select id="rmAptLevel" class="form-select">
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate" selected>Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="rmCodeLevel">Current Coding Level</label>
+                    <select id="rmCodeLevel" class="form-select">
+                      <option value="Beginner">Beginner</option>
+                      <option value="Intermediate" selected>Intermediate</option>
+                      <option value="Advanced">Advanced</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="rmIvConf">Interview Confidence</label>
+                    <select id="rmIvConf" class="form-select">
+                      <option value="Low">Low</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="High">High</option>
+                    </select>
+                  </div>
+                  <div class="form-group full">
+                    <label class="form-label" for="rmGoal">Placement Preparation Goal <span class="req">*</span></label>
+                    <input type="text" id="rmGoal" class="form-control" required placeholder="e.g., Crack Software / AI Engineer campus placement">
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">
+                  <i class="fa-solid fa-calendar-plus"></i> Generate 7-Day Study Plan
+                </button>
+              </form>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title"><i class="fa-solid fa-map" style="color:var(--success)"></i> Generated 7-Day Plan</h2>
+                  <p class="card-subtitle">Saved automatically to LocalStorage</p>
+                </div>
+              </div>
+              <div id="generatedRoadmapOutput"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Tab 3: Daily Tasks Tracker -->
+        <section class="tab-panel" id="tab-tasks">
+          <div class="card">
+            <div class="card-header flex-wrap">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-check-to-slot" style="color:var(--primary)"></i> Daily Preparation Tasks</h2>
+                <p class="card-subtitle">Add, edit, delete, and mark tasks completed to finish Day 5 (add &ge; 2 tasks and complete &ge; 1).</p>
+              </div>
+              <div style="min-width:170px">
+                <div class="flex-between text-xs font-semibold mb-1">
+                  <span>Tasks Completion</span>
+                  <span id="tasksPctText">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill success" id="tasksProgressBar" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <form id="addTaskForm" class="flex flex-wrap gap-2 mb-4">
+              <input type="text" id="newTaskTitle" class="form-control" style="flex:2;min-width:220px" placeholder="e.g., Solve 3 Array problems on Day 4" required>
+              <select id="newTaskDay" class="form-select" style="width:auto">
+                <option value="General">General</option>
+                <option value="Day 1">Day 1</option>
+                <option value="Day 2">Day 2</option>
+                <option value="Day 3">Day 3</option>
+                <option value="Day 4">Day 4</option>
+                <option value="Day 6">Day 6</option>
+                <option value="Day 7">Day 7</option>
+              </select>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-plus"></i> Add Task</button>
+            </form>
+
+            <div id="dailyTasksList" style="display:grid;gap:10px;"></div>
+          </div>
+        </section>
+
+        <nav class="day-nav-footer" aria-label="Module Navigation">
+          <a href="day4.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Previous: Day 4 – Coding</a>
+          <a href="day6.html" class="btn btn-primary">Next: Day 6 – AI Workflows <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Day 5: Placement Analytics &amp; Study Roadmap</span>
+        <span>All charts reflect actual LocalStorage progress.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

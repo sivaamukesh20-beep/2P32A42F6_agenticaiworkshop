@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 4 – Improve Your Coding Skills | PlaceMate AI</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/lessons.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <div class="module-hero">
+          <div>
+            <div class="module-breadcrumb">
+              <a href="index.html"><i class="fa-solid fa-house"></i> Dashboard</a>
+              <span>/</span>
+              <span>Day 4</span>
+            </div>
+            <h1>Day 4 – Improve Your Coding Skills</h1>
+            <p class="text-sm text-muted mt-1">Practice 20 essential placement coding problems with multi-language templates and step-by-step explanations.</p>
+          </div>
+          <div class="module-hero-meta">
+            <span class="badge badge-neutral" id="day4StatusBadge">Not Started</span>
+            <div style="min-width:140px">
+              <div class="flex-between text-xs font-semibold mb-1">
+                <span>Day 4 Progress</span>
+                <span id="day4PctText">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="day4ProgressBar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coding Progress Cards -->
+        <div class="info-grid-3 mb-4" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Problems Attempted</div>
+            <div class="font-bold mt-1" style="font-size:1.35rem" id="codeStatAttempted">0 / 20</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Problems Completed</div>
+            <div class="font-bold mt-1" style="font-size:1.35rem" id="codeStatCompleted">0 / 20</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Easy / Med / Hard Done</div>
+            <div class="font-bold mt-1" style="font-size:1.15rem" id="codeStatDifficulty">0 / 0 / 0</div>
+          </div>
+          <div class="card">
+            <div class="text-xs text-muted font-semibold">Goal for Day 4</div>
+            <div class="text-sm text-muted mt-1">Complete at least <strong>5 problems</strong> for 100%</div>
+          </div>
+        </div>
+
+        <!-- Topics Strip -->
+        <div class="card mb-4">
+          <div class="font-bold text-sm mb-2"><i class="fa-solid fa-tags" style="color:var(--primary)"></i> Core Programming Topics Covered</div>
+          <div class="flex flex-wrap gap-2" id="codingTopicsChips"></div>
+        </div>
+
+        <div class="callout callout-warning mb-4">
+          <i class="fa-solid fa-terminal"></i>
+          <div>
+            <strong>Practice Simulator Notice:</strong> This is a frontend <strong>coding practice simulator</strong>, not a real online compiler backend. Clicking <em>Run Example</em> demonstrates the pre-defined sample input and expected output without executing arbitrary C/C++/Java/Python code on a server.
+          </div>
+        </div>
+
+        <!-- Coding Layout: Sidebar Question Bank + Workspace -->
+        <div class="coding-layout" id="editor">
+          <div class="card">
+            <div class="flex-between mb-2">
+              <h2 class="card-title"><i class="fa-solid fa-list-ol" style="color:var(--primary)"></i> Question Bank (20)</h2>
+            </div>
+            <select id="codingDifficultyFilter" class="form-select mb-2" aria-label="Filter coding questions by difficulty">
+              <option value="all">All Difficulties</option>
+              <option value="Easy">Easy</option>
+              <option value="Medium">Medium</option>
+              <option value="Hard">Hard</option>
+            </select>
+            <div class="problem-list" id="codingProblemList"></div>
+          </div>
+
+          <div class="card" id="codingWorkspaceCard">
+            <div class="card-header flex-wrap">
+              <div>
+                <div class="flex gap-2 mb-1" id="probMetaBadges"></div>
+                <h2 class="card-title" id="probTitle">Select a problem</h2>
+              </div>
+              <div class="flex gap-2 align-center">
+                <label class="sr-only" for="codingLangSelect">Programming Language</label>
+                <select id="codingLangSelect" class="form-select" style="width:auto">
+                  <option value="python">Python</option>
+                  <option value="java">Java</option>
+                  <option value="cpp">C++</option>
+                  <option value="c">C</option>
+                </select>
+              </div>
+            </div>
+
+            <p class="text-sm text-secondary mb-3" id="probStatement"></p>
+
+            <div class="info-grid-2 mb-3">
+              <div class="quiz-question-card" style="margin:0">
+                <div class="text-xs font-bold text-muted uppercase">Sample Input</div>
+                <pre class="text-xs mt-1" style="font-family:var(--font-mono)" id="probInputEx"></pre>
+              </div>
+              <div class="quiz-question-card" style="margin:0">
+                <div class="text-xs font-bold text-muted uppercase">Expected Output</div>
+                <pre class="text-xs mt-1" style="font-family:var(--font-mono)" id="probOutputEx"></pre>
+              </div>
+            </div>
+
+            <div class="form-group mb-3">
+              <div class="flex-between">
+                <label class="form-label" for="codeEditorInput">Code Editor Simulator</label>
+                <button type="button" class="btn btn-secondary btn-sm" id="toggleSolutionBtn">
+                  <i class="fa-solid fa-eye"></i> Show Sample Solution
+                </button>
+              </div>
+              <textarea id="codeEditorInput" class="code-editor-area" spellcheck="false"></textarea>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-3">
+              <button type="button" class="btn btn-primary" id="runExampleBtn">
+                <i class="fa-solid fa-play"></i> Run Example
+              </button>
+              <button type="button" class="btn btn-secondary" id="resetCodeBtn">
+                <i class="fa-solid fa-rotate-left"></i> Reset
+              </button>
+              <button type="button" class="btn btn-success" id="markSolvedBtn">
+                <i class="fa-solid fa-check"></i> Mark Completed
+              </button>
+            </div>
+
+            <div class="mb-3">
+              <div class="text-xs font-bold text-muted uppercase mb-1">Simulated Example Output Console</div>
+              <div class="console-output" id="codingConsoleOut">Click "Run Example" to view the pre-defined sample execution trace.</div>
+            </div>
+
+            <div class="callout callout-info mb-3" id="probExplanationBox"></div>
+
+            <div class="hidden" id="sampleSolutionBox">
+              <div class="font-bold text-sm mb-1">Reference Solution (<span id="solLangLabel">Python</span>)</div>
+              <pre class="code-block" id="sampleSolutionCode"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Coding Practice Activity -->
+        <div class="card mt-4">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--secondary)"></i> Recent Coding Practice Activity</h2>
+              <p class="card-subtitle">Saved locally across your coding sessions</p>
+            </div>
+          </div>
+          <div id="codingRecentActivityList" style="display:grid;gap:8px;"></div>
+        </div>
+
+        <nav class="day-nav-footer" aria-label="Module Navigation">
+          <a href="day3.html" class="btn btn-secondary"><i class="fa-solid fa-arrow-left"></i> Previous: Day 3 – Mock Interview</a>
+          <a href="day5.html" class="btn btn-primary">Next: Day 5 – Placement Analytics <i class="fa-solid fa-arrow-right"></i></a>
+        </nav>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Day 4: Coding Practice Simulator</span>
+        <span>Progress and snippets saved automatically in LocalStorage.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/coding.js"></script>
+</body>
+</html>

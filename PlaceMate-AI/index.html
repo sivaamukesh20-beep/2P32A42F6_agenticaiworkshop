@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PlaceMate AI – Smart Placement Preparation Platform</title>
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar" id="appSidebar" aria-label="Primary Sidebar"></aside>
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="main-wrapper">
+      <header class="topbar" id="appTopbar"></header>
+
+      <main class="page-content">
+        <!-- Welcome Banner -->
+        <section class="hero-banner" aria-labelledby="dashboardWelcomeTitle">
+          <div>
+            <span class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:10px;">
+              <i class="fa-solid fa-graduation-cap"></i> 7-Day Campus Placement Bootcamp
+            </span>
+            <h1 id="dashboardWelcomeTitle">Welcome to PlaceMate AI!</h1>
+            <p>Your smart companion for campus placement preparation. Build an ATS-ready resume, master aptitude &amp; coding, practice mock interviews, and explore simulated AI placement workflows.</p>
+            <div class="hero-actions">
+              <a href="day1.html" class="btn hero-btn-light">
+                <i class="fa-solid fa-play"></i> Start Day 1
+              </a>
+              <a href="day5.html" class="btn hero-btn-ghost">
+                <i class="fa-solid fa-chart-pie"></i> View Readiness Analytics
+              </a>
+            </div>
+          </div>
+          <div class="hero-visual">
+            <img src="assets/images/hero-illustration.svg" alt="PlaceMate AI Preparation Dashboard Illustration">
+          </div>
+        </section>
+
+        <!-- 5 Summary KPI Cards -->
+        <section class="kpi-grid" aria-label="Preparation Summary Metrics">
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Overall Progress</span>
+              <span class="kpi-icon indigo"><i class="fa-solid fa-rocket"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiOverallProgress">0%</div>
+            <div class="kpi-sub">Across all 7 modules</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Completed Modules</span>
+              <span class="kpi-icon green"><i class="fa-solid fa-circle-check"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiCompletedModules">0 / 7</div>
+            <div class="kpi-sub">Complete all 7 for certificate</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Avg Aptitude Score</span>
+              <span class="kpi-icon blue"><i class="fa-solid fa-brain"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiAvgAptitude">Not attempted</div>
+            <div class="kpi-sub">From Day 2 quizzes &amp; practice</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Coding Solved</span>
+              <span class="kpi-icon amber"><i class="fa-solid fa-laptop-code"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiCodingSolved">0 / 20</div>
+            <div class="kpi-sub">Day 4 placement challenges</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">Interview Readiness</span>
+              <span class="kpi-icon purple"><i class="fa-solid fa-user-tie"></i></span>
+            </div>
+            <div class="kpi-value" id="kpiInterviewReadiness">Not attempted</div>
+            <div class="kpi-sub">Day 3 mock interview score</div>
+          </div>
+        </section>
+
+        <!-- 7-Day Connected Learning Roadmap -->
+        <section class="card roadmap-card" aria-labelledby="roadmapHeading">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title" id="roadmapHeading">
+                <i class="fa-solid fa-route" style="color:var(--primary)"></i>
+                7-Day Placement Learning Roadmap
+              </h2>
+              <p class="card-subtitle">Follow the connected journey from Day 1 to Day 7 to unlock your completion certificate.</p>
+            </div>
+            <a href="day7.html#certificate" class="btn btn-secondary btn-sm">
+              <i class="fa-solid fa-award"></i> Certificate Status
+            </a>
+          </div>
+          <div class="roadmap-track" id="dashboardRoadmap"></div>
+        </section>
+
+        <!-- 7 Module Cards -->
+        <section aria-labelledby="modulesHeading">
+          <div class="section-heading">
+            <h2 id="modulesHeading">Interactive Learning Modules</h2>
+            <span class="text-sm text-muted">All metrics update automatically from your browser LocalStorage</span>
+          </div>
+          <div class="modules-grid" id="dashboardModulesGrid"></div>
+        </section>
+
+        <!-- Lower Grid: Progress Chart & Recent Activity -->
+        <section class="dashboard-lower-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-chart-column" style="color:var(--primary)"></i> Module Completion Overview</h2>
+                <p class="card-subtitle">Live completion percentage per day</p>
+              </div>
+              <a href="day5.html" class="btn btn-outline btn-sm">Detailed Analytics</a>
+            </div>
+            <div class="chart-container">
+              <canvas id="dashboardProgressChart"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title"><i class="fa-solid fa-clock-rotate-left" style="color:var(--secondary)"></i> Recent Activity</h2>
+                <p class="card-subtitle">Your latest saved actions</p>
+              </div>
+            </div>
+            <div class="activity-list" id="dashboardActivityList"></div>
+          </div>
+        </section>
+
+        <!-- Motivational Quote -->
+        <section class="card quote-card" aria-label="Daily Motivation">
+          <div class="flex-between flex-wrap gap-2">
+            <div>
+              <div class="text-xs font-bold" style="color:var(--primary);text-transform:uppercase;letter-spacing:0.06em;">
+                <i class="fa-solid fa-bolt"></i> Placement Motivation
+              </div>
+              <p class="quote-text mt-1" id="quoteText"></p>
+              <div class="quote-author" id="quoteAuthor"></div>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="nextQuoteBtn">
+              <i class="fa-solid fa-rotate"></i> Next Quote
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>PlaceMate AI</strong> – Smart Placement Preparation Platform (Frontend LocalStorage Edition)</span>
+        <span>AI features are rule-based educational simulations running locally in your browser.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/navigation.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
